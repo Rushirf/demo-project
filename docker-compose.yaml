@@ -1,0 +1,23 @@
+services:
+  frontend:
+    image: rushidevops/user_app:frontend_v2
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./frontend/.env
+    depends_on:
+      - backend
+    
+  backend:
+    image: rushidevops/user_app:backend_v2
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./backend/.env
+    
